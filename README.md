@@ -45,6 +45,31 @@ $ bundle
 
 Please see the [theme's docs](https://github.com/cotes2020/jekyll-theme-chirpy#documentation).
 
+### Local preview and UX checks
+
+Run `bundle install`, then `bundle exec jekyll serve` and open
+`http://127.0.0.1:4000`. The color and interaction overrides live in
+`assets/css/jekyll-theme-chirpy.scss`, with a mint/cyan palette for both modes.
+Chirpy's layouts, navigation, search,
+syntax highlighting, and light/dark switch remain theme-managed.
+
+Check the home page, a technical post, categories, and tags in both themes.
+At mobile widths, open the sidebar to access the theme switch. Check keyboard
+focus, code-block scrolling, and the system's reduced-motion setting.
+
+Before deploying, run the same build and internal-link check used by Pages:
+
+```console
+bundle exec jekyll build
+bundle exec htmlproofer _site --disable-external=true
+```
+
+On Windows, HTMLProofer also needs a discoverable native `libcurl` DLL.
+The GitHub Pages workflow runs this check on Ubuntu.
+
+The existing GitHub Actions workflow builds and deploys the stylesheet with
+Jekyll; no additional frontend dependencies or deployment changes are needed.
+
 ## License
 
 This work is published under [MIT][mit] License.
